@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SEEDORA – Soil & Fertilizer. Grow from the Ground Up. Practical soil improvement, plant nutrition, and fertilizer solutions for farmers, gardeners, nurseries, and agricultural entrepreneurs." />
+  <title>SEEDORA – Soil & Fertilizer | Grow from the Ground Up.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS DESIGN TOKENS & VARIABLES
+       ========================================================================== */
+    :root {
+      /* Core Palette */
+      --forest-dark: #143627;
+      --forest-green: #1B4332;
+      --forest-mid: #2D6A4F;
+      --lime-green: #8AC926;
+      --lime-soft: #E9F5DB;
+      --cream-bg: #FAF9F5;
+      --cream-card: #F4F1EA;
+      --white: #FFFFFF;
+
+      /* Secondary Accent (Inspired by SEEDORA Logo) */
+      --purple-accent: #6A4C93;
+      --purple-dark: #523876;
+      --purple-soft: #F3EEF9;
+
+      /* Neutrals & Borders */
+      --text-primary: #1A241E;
+      --text-secondary: #4A5850;
+      --text-muted: #6C7A72;
+      --border-light: #E2E6DF;
+
+      /* Typography */
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Elevation & Layout */
+      --shadow-sm: 0 2px 8px rgba(27, 67, 50, 0.06);
+      --shadow-md: 0 10px 25px rgba(27, 67, 50, 0.09);
+      --shadow-lg: 0 20px 40px rgba(20, 54, 39, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --nav-height: 78px;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--cream-bg);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      color: var(--forest-green);
+      line-height: 1.22;
+      font-weight: 700;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-padding {
+      padding: 5.5rem 0;
+    }
+
+    /* Section Header Pattern */
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: var(--purple-soft);
+      color: var(--purple-accent);
+      border: 1px solid rgba(106, 76, 147, 0.2);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-badge--green {
+      background-color: var(--lime-soft);
+      color: var(--forest-green);
+      border-color: rgba(45, 106, 79, 0.2);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.6rem);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.7rem;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--lime-green);
+      color: var(--forest-dark);
+      box-shadow: 0 6px 18px rgba(138, 201, 38, 0.32);
+    }
+
+    .btn-primary:hover {
+      background-color: #98d82f;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(138, 201, 38, 0.42);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--white);
+      color: var(--forest-green);
+      transform: translateY(-2px);
+    }
+
+    .btn-purple {
+      background-color: var(--purple-accent);
+      color: var(--white);
+    }
+
+    .btn-purple:hover {
+      background-color: var(--purple-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(106, 76, 147, 0.3);
+    }
+
+    .btn-outline-forest {
+      background-color: transparent;
+      color: var(--forest-green);
+      border-color: var(--forest-green);
+      padding: 0.65rem 1.3rem;
+      font-size: 0.88rem;
+    }
+
+    .btn-outline-forest:hover {
+      background-color: var(--forest-green);
+      color: var(--white);
+    }
+
+    /* ==========================================================================
+       3. STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* Brand Logo Lockup */
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo-mark {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      color: var(--forest-green);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--purple-accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Desktop Navigation Links */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-link {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--forest-green);
+      background-color: var(--lime-soft);
+    }
+
+    .nav-link.active {
+      color: var(--white);
+      background-color: var(--forest-green);
+    }
+
+    /* Mobile Hamburger Button */
+    .nav-toggle {
+      display: none;
+      background: var(--cream-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       4. SECTION 1: HOME (HERO)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      margin-top: var(--nav-height);
+      display: flex;
+      align-items: center;
+      background-color: var(--forest-dark);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.36;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        rgba(20, 54, 39, 0.95) 0%,
+        rgba(27, 67, 50, 0.85) 55%,
+        rgba(106, 76, 147, 0.45) 100%
+      );
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 4.5rem 0;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.05rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(138, 201, 38, 0.45);
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--lime-green);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      color: var(--white);
+      font-size: clamp(2.3rem, 4.8vw, 3.65rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-heading);
+      font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+      font-weight: 700;
+      color: var(--lime-green);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .hero-intro {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+      margin-bottom: 0.85rem;
+      max-width: 620px;
+    }
+
+    .hero-desc {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2.1rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Hero Brand Emblem Card */
+    .hero-brand-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text-primary);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      border-top: 6px solid var(--purple-accent);
+      position: relative;
+    }
+
+    .hero-logo-display {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-brand-card h2 {
+      font-size: 1.5rem;
+      color: var(--forest-green);
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-brand-card .card-tagline {
+      color: var(--purple-accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pillar-item {
+      background: var(--cream-bg);
+      padding: 0.65rem 0.4rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .pillar-item span {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* ==========================================================================
+       5. SECTION 2: ABOUT US
+       ========================================================================== */
+    .about-section {
+      background-color: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: stretch;
+      margin-bottom: 4rem;
+    }
+
+    .about-story {
+      background-color: var(--cream-bg);
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .about-story h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-story p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .audience-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.35rem;
+    }
+
+    .audience-tag {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      color: var(--forest-green);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-full);
+    }
+
+    .vm-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .vm-card {
+      flex: 1;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border-left: 5px solid var(--forest-green);
+      background-color: var(--cream-card);
+    }
+
+    .vm-card--purple {
+      border-left-color: var(--purple-accent);
+      background-color: var(--purple-soft);
+    }
+
+    .vm-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .vm-card--purple h3 {
+      color: var(--purple-accent);
+    }
+
+    .vm-card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Group Members Grid */
+    .team-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .team-header h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .team-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .member-card {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--forest-green), var(--lime-green), var(--purple-accent));
+    }
+
+    .member-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      background: var(--white);
+    }
+
+    .member-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      margin: 0 auto 1.1rem;
+      background: linear-gradient(135deg, var(--forest-green), var(--forest-mid));
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(27, 67, 50, 0.2);
+    }
+
+    .member-card:nth-child(2) .member-avatar {
+      background: linear-gradient(135deg, var(--purple-accent), var(--purple-dark));
+    }
+
+    .member-card:nth-child(3) .member-avatar {
+      background: linear-gradient(135deg, var(--forest-mid), #40916C);
+    }
+
+    .member-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--forest-green);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.01em;
+    }
+
+    .member-role {
+      display: inline-block;
+      background: var(--lime-soft);
+      color: var(--forest-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.75rem;
+    }
+
+    .member-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. SECTION 3: PRODUCTS / SERVICES
+       ========================================================================== */
+    .products-section {
+      background-color: var(--cream-bg);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background-color: var(--cream-card);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-category-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(27, 67, 50, 0.9);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+
+    .product-category-tag--purple {
+      background: rgba(106, 76, 147, 0.92);
+    }
+
+    .product-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 1.32rem;
+      margin-bottom: 0.65rem;
+      color: var(--forest-green);
+    }
+
+    .product-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-benefits-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-accent);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .product-benefits {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .product-benefits li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .benefit-check {
+      color: var(--forest-mid);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .product-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .concept-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. SECTION 4: TECHNICAL / DATA
+       ========================================================================== */
+    .technical-section {
+      background-color: var(--white);
+    }
+
+    /* NPK Responsive Table */
+    .table-card {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 3.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-card-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .table-card-header h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .table-card-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--white);
+    }
+
+    .npk-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+
+    .npk-table thead {
+      background: linear-gradient(90deg, var(--forest-green), var(--forest-mid));
+      color: var(--white);
+    }
+
+    .npk-table th {
+      padding: 1rem 1.25rem;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .npk-table td {
+      padding: 1.15rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .npk-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .npk-table tbody tr:hover {
+      background-color: var(--cream-bg);
+    }
+
+    .nutrient-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--forest-green);
+    }
+
+    .nutrient-symbol {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      background-color: var(--forest-green);
+      flex-shrink: 0;
+    }
+
+    .nutrient-symbol--p {
+      background-color: var(--purple-accent);
+    }
+
+    .nutrient-symbol--k {
+      background-color: #5A8F19;
+    }
+
+    /* Visual Workflow Diagram */
+    .workflow-box {
+      background: linear-gradient(135deg, var(--forest-dark), var(--forest-green));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 2.25rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .workflow-header {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .workflow-header h3 {
+      color: var(--white);
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .workflow-header p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .workflow-step {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .workflow-step:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+      border-color: var(--lime-green);
+    }
+
+    .step-number {
+      display: inline-block;
+      background: var(--lime-green);
+      color: var(--forest-dark);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.85rem;
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .workflow-step h4 {
+      color: var(--white);
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .workflow-step p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Arrow indicator between steps on desktop */
+    .workflow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -1.05rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--lime-green);
+      font-size: 1.35rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    /* Scientific References Box */
+    .references-box {
+      background: var(--purple-soft);
+      border: 1px solid rgba(106, 76, 147, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .references-box h3 {
+      color: var(--purple-accent);
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .references-box > p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ref-list li {
+      background: var(--white);
+      padding: 0.95rem 1.2rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--purple-accent);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .ref-list a {
+      color: var(--purple-accent);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .ref-list a:hover {
+      color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       8. SECTION 5: GALLERY / PROJECTS
+       ========================================================================== */
+    .gallery-section {
+      background-color: var(--cream-bg);
+    }
+
+    /* Product Concept Showcase Banner */
+    .showcase-banner {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .showcase-banner h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .showcase-banner p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .disclaimer-pill {
+      display: inline-block;
+      background: var(--cream-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .showcase-visual {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .showcase-mini-card {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.75rem;
+      text-align: center;
+    }
+
+    .showcase-mini-card span {
+      font-size: 1.65rem;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .showcase-mini-card strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--forest-green);
+      font-family: var(--font-heading);
+    }
+
+    /* Filter Buttons */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-light);
+      background: var(--white);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--forest-green);
+      color: var(--forest-green);
+    }
+
+    .filter-btn.active {
+      background: var(--forest-green);
+      color: var(--white);
+      border-color: var(--forest-green);
+    }
+
+    /* Photo Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .gallery-item {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .gallery-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple-accent);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .gallery-caption h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .gallery-credit {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-credit a {
+      text-decoration: underline;
+      color: var(--forest-mid);
+    }
+
+    /* ==========================================================================
+       9. SECTION 6: CONTACT
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--white);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: linear-gradient(155deg, var(--forest-green), var(--forest-dark));
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-info-card h3 {
+      color: var(--white);
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-tagline {
+      color: var(--lime-green);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-info-card p {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.96rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-highlights li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .demo-notice {
+      background: rgba(106, 76, 147, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+
+    .demo-notice strong {
+      color: var(--lime-green);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Contact Form */
+    .contact-form-card {
+      background: var(--cream-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-form-card > p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--forest-green);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--purple-accent);
+      box-shadow: 0 0 0 3px rgba(106, 76, 147, 0.14);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-error {
+      color: #C1121F;
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .form-feedback {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--lime-soft);
+      border: 1px solid var(--forest-mid);
+      color: var(--forest-dark);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* ==========================================================================
+       10. PRODUCT GUIDANCE MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 54, 39, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+      border-top: 6px solid var(--purple-accent);
+      position: relative;
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: var(--cream-bg);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-dialog h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      padding-right: 2rem;
+    }
+
+    .modal-dialog p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-guidance-box {
+      background: var(--cream-bg);
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--lime-green);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    .footer {
+      background-color: var(--forest-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 3.75rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand h4 {
+      color: var(--white);
+      font-size: 1.3rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-brand .tagline {
+      color: var(--lime-green);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 380px;
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.75);
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--lime-green);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .back-to-top {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .back-to-top:hover {
+      background: var(--lime-green);
+      color: var(--forest-dark);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE MEDIA QUERIES (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-content,
+      .about-grid,
+      .showcase-banner,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid,
+      .team-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workflow-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workflow-step:not(:last-child)::after {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem 1.5rem 1.75rem;
+        gap: 0.45rem;
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .nav-menu.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-link {
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+      }
+
+      .products-grid,
+      .team-grid,
+      .gallery-grid,
+      .workflow-steps,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-padding {
+        padding: 4rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION BAR (Links to all 6 required sections)
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Official SEEDORA Brand Logo
+           NOTE FOR TEAM: To replace this vector emblem with your exact image file
+           while preserving original design, colours, typography, and proportions,
+           replace the <svg> below with:
+           <img src="seedora-logo.png" alt="SEEDORA – Soil & Fertilizer Logo" class="brand-logo-mark" />
+      -->
+      <a href="#home" class="brand-logo" aria-label="SEEDORA – Soil & Fertilizer Home">
+        <svg class="brand-logo-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEEDORA Official Emblem">
+          <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#1B4332" stroke-width="5"/>
+          <!-- Purple Accent Seed / Soil Arc -->
+          <path d="M22 65C32 56 68 56 78 65C71 78 58 85 50 85C42 85 29 78 22 65Z" fill="#6A4C93"/>
+          <!-- Forest Green Soil Layer -->
+          <path d="M26 60C36 52 64 52 74 60C67 68 57 72 50 72C43 72 33 68 26 60Z" fill="#1B4332"/>
+          <!-- Stem -->
+          <path d="M50 57V31" stroke="#1B4332" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Left Lime Leaf -->
+          <path d="M50 42C36 42 29 31 31 21C42 21 50 30 50 42Z" fill="#8AC926" stroke="#1B4332" stroke-width="2.5"/>
+          <!-- Right Forest-Lime Leaf -->
+          <path d="M50 35C63 35 70 25 68 16C58 16 50 24 50 35Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="2.5"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">SEEDORA</span>
+          <span class="brand-sub">Soil &amp; Fertilizer</span>
+        </div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links to All 6 Sections -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#products" class="nav-link">Products / Services</a></li>
+          <li><a href="#technical" class="nav-link">Technical / Data</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery / Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 1: HOME
+         ====================================================================== -->
+    <section id="home" class="hero" aria-label="Section 1: Home">
+      <img
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80"
+        alt="Lush green agricultural farmland under warm sunlight representing healthy soil and crop cultivation"
+        class="hero-bg"
+      />
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <div>
+          <div class="hero-pill">
+            <span>🌱</span> Agriculture • Soil Management • Fertilizer Products
+          </div>
+          <h1 class="hero-title">SEEDORA – Soil &amp; Fertilizer</h1>
+          <p class="hero-tagline">
+            <span>“Grow from the Ground Up.”</span>
+          </p>
+          <p class="hero-intro">
+            Welcome to SEEDORA — building healthier soils and stronger harvests through practical, science-informed plant nutrition.
+          </p>
+          <p class="hero-desc">
+            SEEDORA is a proposed agricultural company focusing on soil improvement, plant nutrition, and fertilizer products. We aim to provide practical and accessible solutions for farmers, home gardeners, plant nurseries, and agricultural entrepreneurs.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Explore Our Products</a>
+            <a href="#technical" class="btn btn-secondary">NPK Soil Guide</a>
+          </div>
+        </div>
+
+        <!-- Brand Identity Showcase Card -->
+        <aside class="hero-brand-card" aria-label="SEEDORA Brand Card">
+          <div class="hero-logo-display">
+            <svg width="112" height="112" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SEEDORA Official Logo">
+              <circle cx="50" cy="50" r="46" fill="#FAF9F5" stroke="#1B4332" stroke-width="4.5"/>
+              <path d="M22 65C32 56 68 56 78 65C71 78 58 85 50 85C42 85 29 78 22 65Z" fill="#6A4C93"/>
+              <path d="M26 60C36 52 64 52 74 60C67 68 57 72 50 72C43 72 33 68 26 60Z" fill="#1B4332"/>
+              <path d="M50 57V31" stroke="#1B4332" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M50 42C36 42 29 31 31 21C42 21 50 30 50 42Z" fill="#8AC926" stroke="#1B4332" stroke-width="2.5"/>
+              <path d="M50 35C63 35 70 25 68 16C58 16 50 24 50 35Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h2>SEEDORA</h2>
+          <p class="card-tagline">Soil &amp; Fertilizer • “Grow from the Ground Up.”</p>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.1rem;">
+            Practical soil amendments, container growing media, and essential macronutrient solutions.
+          </p>
+          <div class="hero-pillars">
+            <div class="pillar-item"><span>🌿</span>Soil Health</div>
+            <div class="pillar-item"><span>🪴</span>Growing Media</div>
+            <div class="pillar-item"><span>🌾</span>Plant Nutrition</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: ABOUT US
+         ====================================================================== -->
+    <section id="about" class="about-section section-padding" aria-label="Section 2: About Us">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Section 02 • About Us</span>
+          <h2 class="section-title">Rooted in Practical Soil &amp; Plant Science</h2>
+          <p class="section-subtitle">
+            Discover the background, strategic vision, mission, and founding project team behind SEEDORA – Soil &amp; Fertilizer.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Company Background & Introduction -->
+          <article class="about-story">
+            <h3>Company Background &amp; Introduction</h3>
+            <p>
+              Healthy crops begin beneath the surface. <strong>SEEDORA – Soil &amp; Fertilizer</strong> was conceptualised to address everyday challenges in soil fertility, organic matter depletion, and accessible plant nutrition across small-to-medium agricultural operations and urban horticulture.
+            </p>
+            <p>
+              Guided by our motto, <em>“Grow from the Ground Up.”</em>, SEEDORA bridges foundational soil management principles with straightforward product categories—ranging from organic compost amendments and balanced potting mixes to essential N-P-K granular nutrition.
+            </p>
+            <div class="audience-tags" aria-label="Target Agricultural Segments">
+              <span class="audience-tag">🚜 Smallholder &amp; Commercial Farmers</span>
+              <span class="audience-tag">🏡 Home &amp; Community Gardeners</span>
+              <span class="audience-tag">🌱 Plant Nurseries</span>
+              <span class="audience-tag">📈 Agricultural Entrepreneurs</span>
+            </div>
+          </article>
+
+          <!-- Vision & Mission Cards -->
+          <div class="vm-stack">
+            <div class="vm-card">
+              <h3><span>🔭</span> Our Vision</h3>
+              <p>
+                To become a trusted, accessible agricultural partner that empowers growers to cultivate resilient soils, thriving plants, and sustainable harvests from the ground up.
+              </p>
+            </div>
+            <div class="vm-card vm-card--purple">
+              <h3><span>🎯</span> Our Mission</h3>
+              <p>
+                To deliver practical soil improvement blends, reliable growing media, and clear plant nutrition guidance that support farmers, nurseries, and gardeners in making informed soil management decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Group Members -->
+        <div class="team-header">
+          <h3>SEEDORA Founding Project Team</h3>
+          <p>CSS3003 Group Project — Proposed Agricultural Enterprise Team Members &amp; Roles</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- Member 1 -->
+          <div class="member-card">
+            <div class="member-avatar" aria-hidden="true">HZ</div>
+            <h4 class="member-name">HAFIY ZUHAIRI</h4>
+            <span class="member-role">Project Lead &amp; Soil Strategy</span>
+            <p class="member-note">
+              Coordinates overall SEEDORA business concept, soil management framework, and product portfolio planning.
+            </p>
+          </div>
+
+          <!-- Member 2 -->
+          <div class="member-card">
+            <div class="member-avatar" aria-hidden="true">MA</div>
+            <h4 class="member-name">MUHAMMAD ANIQ NAQIUDDIN</h4>
+            <span class="member-role">Agronomy &amp; Technical Research</span>
+            <p class="member-note">
+              Leads plant nutrition research, NPK nutrient profiling, and scientific reference verification.
+            </p>
+          </div>
+
+          <!-- Member 3 -->
+          <div class="member-card">
+            <div class="member-avatar" aria-hidden="true">NF</div>
+            <h4 class="member-name">NUR FARAHIYAH IFFAH</h4>
+            <span class="member-role">Brand Presentation &amp; Operations</span>
+            <p class="member-note">
+              Oversees visual communication, grower outreach strategy, and digital platform presentation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: PRODUCTS / SERVICES
+         ====================================================================== -->
+    <section id="products" class="products-section section-padding" aria-label="Section 3: Products and Services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge section-badge--green">Section 03 • Products / Services</span>
+          <h2 class="section-title">Soil &amp; Plant Nutrition Solutions</h2>
+          <p class="section-subtitle">
+            Three foundational product concepts designed to support soil organic matter, container root health, and essential macronutrient supply.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Product 1: SEEDORA Organic Compost -->
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80"
+                alt="Dark nutrient-rich organic compost and fertile garden soil"
+              />
+              <span class="product-category-tag">Soil Amendment</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">SEEDORA Organic Compost</h3>
+              <p class="product-desc">
+                A compost-based soil amendment made from decomposed organic materials to add organic matter to suitable growing media.
+              </p>
+              <div class="product-benefits-title">Key Agronomic Benefits</div>
+              <ul class="product-benefits">
+                <li><span class="benefit-check">✓</span> Enriches soil with decomposed organic matter</li>
+                <li><span class="benefit-check">✓</span> Supports soil tilth, structure, and moisture retention</li>
+                <li><span class="benefit-check">✓</span> Suitable for garden beds, nurseries, and topsoil conditioning</li>
+              </ul>
+              <div class="product-footer">
+                <span class="concept-label">Product Concept 01</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-forest open-guidance-btn"
+                  data-product="SEEDORA Organic Compost"
+                  data-desc="A compost-based soil amendment made from decomposed organic materials to add organic matter to suitable growing media."
+                  data-guidance="Best applied by incorporating into topsoil prior to planting or blending with mineral soil and growing media to improve organic matter content and physical soil structure."
+                >
+                  Usage Guidance
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: SEEDORA Potting Mix -->
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80"
+                alt="Young seedlings thriving in well-aerated potting mix inside nursery containers"
+              />
+              <span class="product-category-tag product-category-tag--purple">Growing Media</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">SEEDORA Potting Mix</h3>
+              <p class="product-desc">
+                A growing media blend designed for container plants, with suitable water retention, drainage and aeration.
+              </p>
+              <div class="product-benefits-title">Key Agronomic Benefits</div>
+              <ul class="product-benefits">
+                <li><span class="benefit-check">✓</span> Balanced air-filled porosity for healthy root respiration</li>
+                <li><span class="benefit-check">✓</span> Retains moisture while allowing excess water to drain</li>
+                <li><span class="benefit-check">✓</span> Ideal for potted ornamentals, herbs, and nursery seedlings</li>
+              </ul>
+              <div class="product-footer">
+                <span class="concept-label">Product Concept 02</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-forest open-guidance-btn"
+                  data-product="SEEDORA Potting Mix"
+                  data-desc="A growing media blend designed for container plants, with suitable water retention, drainage and aeration."
+                  data-guidance="Designed specifically for containers, pots, and seedling trays where regular garden soil may compact. Moisten lightly before potting and ensure containers have drainage holes."
+                >
+                  Usage Guidance
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: SEEDORA NPK Fertilizer -->
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
+                alt="Healthy green crop rows receiving balanced agricultural nutrient management"
+              />
+              <span class="product-category-tag">Plant Nutrition</span>
+            </div>
+            <div class="product-body">
+              <h3 class="product-title">SEEDORA NPK Fertilizer</h3>
+              <p class="product-desc">
+                A granular fertilizer concept containing Nitrogen (N), Phosphorus (P) and Potassium (K), which are essential plant nutrients.
+              </p>
+              <div class="product-benefits-title">Key Agronomic Benefits</div>
+              <ul class="product-benefits">
+                <li><span class="benefit-check">✓</span> Supplies the three primary macronutrients (N, P, and K)</li>
+                <li><span class="benefit-check">✓</span> Granular form allows convenient, even soil application</li>
+                <li><span class="benefit-check">✓</span> Supports vegetative, root, and overall physiological growth</li>
+              </ul>
+              <div class="product-footer">
+                <span class="concept-label">Product Concept 03</span>
+                <button
+                  type="button"
+                  class="btn btn-outline-forest open-guidance-btn"
+                  data-product="SEEDORA NPK Fertilizer"
+                  data-desc="A granular fertilizer concept containing Nitrogen (N), Phosphorus (P) and Potassium (K), which are essential plant nutrients."
+                  data-guidance="Apply based on soil test recommendations and crop growth stage. Distribute evenly around the root zone and water thoroughly after application to assist nutrient dissolution."
+                >
+                  Usage Guidance
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4: TECHNICAL / DATA
+         ====================================================================== -->
+    <section id="technical" class="technical-section section-padding" aria-label="Section 4: Technical and Data">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Section 04 • Technical / Data</span>
+          <h2 class="section-title">Understanding Essential NPK Plant Nutrients</h2>
+          <p class="section-subtitle">
+            Plants require primary macronutrients in balanced amounts to complete vital physiological processes from germination to harvest.
+          </p>
+        </div>
+
+        <!-- Educational NPK Table -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <h3>Primary Macronutrients (N-P-K) &amp; Physiological Roles</h3>
+            <p>
+              Overview of Nitrogen (N), Phosphorus (P), and Potassium (K) functions in plant growth and development.
+            </p>
+          </div>
+
+          <div class="table-responsive">
+            <table class="npk-table">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">Primary Nutrient</th>
+                  <th style="width: 16%;">Chemical Symbol</th>
+                  <th style="width: 60%;">Primary Physiological Role in Plant Growth</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="nutrient-badge">
+                      <span class="nutrient-symbol">N</span>
+                      <span>Nitrogen</span>
+                    </div>
+                  </td>
+                  <td><strong>N</strong></td>
+                  <td>Supports vegetative growth, leaf development and chlorophyll production.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="nutrient-badge">
+                      <span class="nutrient-symbol nutrient-symbol--p">P</span>
+                      <span>Phosphorus</span>
+                    </div>
+                  </td>
+                  <td><strong>P</strong></td>
+                  <td>Supports energy transfer, root development and reproductive growth.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="nutrient-badge">
+                      <span class="nutrient-symbol nutrient-symbol--k">K</span>
+                      <span>Potassium</span>
+                    </div>
+                  </td>
+                  <td><strong>K</strong></td>
+                  <td>Helps regulate water balance, enzyme activity and overall plant functions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Visual Diagram: Soil Testing -> Nutrient Selection -> Fertilizer Application -> Plant Growth Monitoring -->
+        <div class="workflow-box" role="region" aria-label="Nutrient Management Cycle Diagram">
+          <div class="workflow-header">
+            <h3>SEEDORA Responsible Nutrient Management Workflow</h3>
+            <p>A structured 4-stage agronomic cycle for effective soil and fertilizer management</p>
+          </div>
+
+          <div class="workflow-steps">
+            <div class="workflow-step">
+              <span class="step-number">STEP 01</span>
+              <span class="step-icon" aria-hidden="true">🧪</span>
+              <h4>Soil Testing</h4>
+              <p>Assess baseline soil pH, organic matter, and existing nutrient levels before applying inputs.</p>
+            </div>
+
+            <div class="workflow-step">
+              <span class="step-number">STEP 02</span>
+              <span class="step-icon" aria-hidden="true">📋</span>
+              <h4>Nutrient Selection</h4>
+              <p>Match soil amendments, potting media, or N-P-K nutrients to specific crop requirements.</p>
+            </div>
+
+            <div class="workflow-step">
+              <span class="step-number">STEP 03</span>
+              <span class="step-icon" aria-hidden="true">🌱</span>
+              <h4>Fertilizer Application</h4>
+              <p>Apply nutrients using appropriate placement and timing to maximise root uptake efficiency.</p>
+            </div>
+
+            <div class="workflow-step">
+              <span class="step-number">STEP 04</span>
+              <span class="step-icon" aria-hidden="true">📊</span>
+              <h4>Plant Growth Monitoring</h4>
+              <p>Observe foliage vigour, root establishment, and soil moisture to refine ongoing care.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Credible Scientific References -->
+        <div class="references-box">
+          <h3>Scientific References &amp; Further Reading</h3>
+          <p>
+            Agronomic explanations on Nitrogen, Phosphorus, Potassium, and soil nutrient management are supported by the following institutional resources:
+          </p>
+          <ul class="ref-list">
+            <li>
+              <strong>Food and Agriculture Organization of the United Nations (FAO):</strong>
+              <em>Plant Nutrition for Food Security: A Guide for Integrated Nutrient Management</em> —
+              <a href="https://www.fao.org/4/a0443e/a0443e00.htm" target="_blank" rel="noopener noreferrer">
+                https://www.fao.org/4/a0443e/a0443e00.htm
+              </a>
+            </li>
+            <li>
+              <strong>USDA Natural Resources Conservation Service (NRCS):</strong>
+              <em>Soil Health &amp; Nutrient Management Resources</em> —
+              <a href="https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soils/soil-health" target="_blank" rel="noopener noreferrer">
+                https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soils/soil-health
+              </a>
+            </li>
+            <li>
+              <strong>University of Minnesota Extension:</strong>
+              <em>Fertilizing and Soil Nutrient Management (Nitrogen, Phosphorus, and Potassium)</em> —
+              <a href="https://extension.umn.edu/manage-soil-nutrients" target="_blank" rel="noopener noreferrer">
+                https://extension.umn.edu/manage-soil-nutrients
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: GALLERY / PROJECTS
+         ====================================================================== -->
+    <section id="gallery" class="gallery-section section-padding" aria-label="Section 5: Gallery and Projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge section-badge--green">Section 05 • Gallery / Projects</span>
+          <h2 class="section-title">Agricultural &amp; Soil Management Showcase</h2>
+          <p class="section-subtitle">
+            Visualizing healthy soil structure, organic composting, container growing media, and sustainable crop production.
+          </p>
+        </div>
+
+        <!-- Product Concept Showcase Banner -->
+        <div class="showcase-banner">
+          <div>
+            <h3>SEEDORA Product Concept Showcase</h3>
+            <p>
+              Our proposed product line brings together three complementary pillars of plant cultivation: organic matter restoration, balanced container substrates, and essential mineral nutrition.
+            </p>
+            <div class="disclaimer-pill">
+              <strong>Image Attribution Notice:</strong> All photographs below are licensed stock images illustrating general agricultural, soil, compost, and plant-growing practices—not actual manufactured SEEDORA products.
+            </div>
+          </div>
+
+          <div class="showcase-visual">
+            <div class="showcase-mini-card">
+              <span>🍂</span>
+              <strong>Organic Compost</strong>
+            </div>
+            <div class="showcase-mini-card">
+              <span>🪴</span>
+              <strong>Potting Mix</strong>
+            </div>
+            <div class="showcase-mini-card">
+              <span>🌾</span>
+              <strong>NPK Granules</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Category Filters -->
+        <div class="gallery-filters" role="group" aria-label="Filter gallery images">
+          <button type="button" class="filter-btn active" data-filter="all">All Photographs</button>
+          <button type="button" class="filter-btn" data-filter="soil">Soil &amp; Compost</button>
+          <button type="button" class="filter-btn" data-filter="potting">Potting Mix &amp; Nurseries</button>
+          <button type="button" class="filter-btn" data-filter="agriculture">Crops &amp; Fertilizer</button>
+        </div>
+
+        <!-- Responsive Photo Grid with Credits -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Photo 1 -->
+          <figure class="gallery-item" data-category="soil">
+            <img
+              src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80"
+              alt="Hands holding rich dark fertile soil in an agricultural field"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Soil &amp; Compost</span>
+              <h4>Fertile Topsoil &amp; Organic Matter</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@gabrielj_photo" target="_blank" rel="noopener noreferrer">Gabriel Jimenez</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2 -->
+          <figure class="gallery-item" data-category="soil">
+            <img
+              src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80"
+              alt="Decomposed organic compost material prepared for soil enrichment"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Soil &amp; Compost</span>
+              <h4>Organic Compost Amendment</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@markusspiske" target="_blank" rel="noopener noreferrer">Markus Spiske</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3 -->
+          <figure class="gallery-item" data-category="potting">
+            <img
+              src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80"
+              alt="Potted seedlings growing in well-drained nursery potting substrate"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Potting Mix &amp; Nurseries</span>
+              <h4>Container Growing Media</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@nesabymakers" target="_blank" rel="noopener noreferrer">NESA by Makers</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 4 -->
+          <figure class="gallery-item" data-category="potting">
+            <img
+              src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80"
+              alt="Young green plants cultivated in nursery pots with aerated growing medium"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Potting Mix &amp; Nurseries</span>
+              <h4>Nursery Seedling Cultivation</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@daniel_hjalmarsson" target="_blank" rel="noopener noreferrer">Daniel Hjalmarsson</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 5 -->
+          <figure class="gallery-item" data-category="agriculture">
+            <img
+              src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=80"
+              alt="Vibrant green crops receiving balanced nutrient management"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Crops &amp; Fertilizer</span>
+              <h4>Balanced Crop Nutrition</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@fedechanw" target="_blank" rel="noopener noreferrer">Federico Respini</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 6 -->
+          <figure class="gallery-item" data-category="agriculture">
+            <img
+              src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=900&q=80"
+              alt="Close-up of healthy leafy green vegetable plants growing in garden soil"
+            />
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag">Crops &amp; Fertilizer</span>
+              <h4>Healthy Vegetative Growth</h4>
+              <p class="gallery-credit">
+                Photo by <a href="https://unsplash.com/@markusspiske" target="_blank" rel="noopener noreferrer">Markus Spiske</a> on Unsplash
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6: CONTACT
+         ====================================================================== -->
+    <section id="contact" class="contact-section section-padding" aria-label="Section 6: Contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Section 06 • Contact</span>
+          <h2 class="section-title">Connect With SEEDORA</h2>
+          <p class="section-subtitle">
+            Have questions about our soil improvement concepts, growing media, or fertilizer solutions? Send us an enquiry below.
+          </p>
+        </div>
+
+        <div class="contact-wrapper">
+          <!-- Company Introduction Card (No private/personal contact info exposed) -->
+          <div class="contact-info-card">
+            <h3>SEEDORA – Soil &amp; Fertilizer</h3>
+            <p class="contact-tagline">“Grow from the Ground Up.”</p>
+            <p>
+              SEEDORA is dedicated to supporting farmers, home gardeners, nurseries, and agricultural entrepreneurs with practical soil management and plant nutrition concepts.
+            </p>
+
+            <ul class="contact-highlights">
+              <li><span>🌱</span> Soil Amendment &amp; Compost Enquiries</li>
+              <li><span>🪴</span> Nursery &amp; Container Potting Media</li>
+              <li><span>🌾</span> NPK Plant Nutrition Information</li>
+              <li><span>🎓</span> CSS3003 Group Project Proposal</li>
+            </ul>
+
+            <div class="demo-notice" role="note">
+              <strong>Academic Demonstration Notice</strong>
+              This contact enquiry form is an interactive front-end demonstration created for our CSS3003 Group Project and is not connected to a live email server or external database.
+            </div>
+          </div>
+
+          <!-- Contact Enquiry Form -->
+          <div class="contact-form-card">
+            <h3>Send an Enquiry</h3>
+            <p>Complete the fields below to test the interactive enquiry submission.</p>
+
+            <form id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="senderName">Full Name *</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="senderName"
+                  class="form-control"
+                  placeholder="Enter your name"
+                  required
+                />
+                <p class="form-error" id="nameError">Please enter your name.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="senderEmail"
+                  name="senderEmail"
+                  class="form-control"
+                  placeholder="name@example.com"
+                  required
+                />
+                <p class="form-error" id="emailError">Please enter a valid email address.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage">Message / Enquiry *</label>
+                <textarea
+                  id="senderMessage"
+                  name="senderMessage"
+                  class="form-control"
+                  placeholder="Write your message regarding soil management, potting mix, or NPK fertilizer..."
+                  required
+                ></textarea>
+                <p class="form-error" id="messageError">Please enter a message (at least 10 characters).</p>
+              </div>
+
+              <button type="submit" class="btn btn-purple" style="width: 100%;">
+                Submit Enquiry
+              </button>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PRODUCT USAGE GUIDANCE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="guidanceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <span class="section-badge section-badge--green" style="margin-bottom: 0.6rem;">General Agronomic Guidance</span>
+      <h3 id="modalTitle">Product Name</h3>
+      <p id="modalDesc">Product description goes here.</p>
+      <div class="modal-guidance-box">
+        <strong>Best-Practice Application Note:</strong>
+        <p id="modalGuidance" style="margin-top: 0.35rem; margin-bottom: 0; color: var(--text-primary);"></p>
+      </div>
+      <button type="button" class="btn btn-purple" id="modalDoneBtn" style="width: 100%;">Close Guidance</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>SEEDORA – Soil &amp; Fertilizer</h4>
+          <span class="tagline">“Grow from the Ground Up.”</span>
+          <p>
+            Proposed agricultural enterprise focusing on soil improvement, container growing media, and balanced plant nutrition for farmers, gardeners, nurseries, and agricultural entrepreneurs.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Quick Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="#home">1. Home</a></li>
+            <li><a href="#about">2. About Us</a></li>
+            <li><a href="#products">3. Products / Services</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources &amp; Contact</h5>
+          <ul class="footer-links">
+            <li><a href="#technical">4. Technical / Data (NPK)</a></li>
+            <li><a href="#gallery">5. Gallery / Projects</a></li>
+            <li><a href="#contact">6. Contact Enquiry</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 SEEDORA – Soil &amp; Fertilizer. Academic Submission for CSS3003 Group Project.</p>
+        <button type="button" class="back-to-top" id="backToTopBtn">↑ Back to Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       EMBEDDED JAVASCRIPT (Navigation, Scroll-Spy, Filtering, Modal, Form)
+       ======================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* ----------------------------------------------------------------------
+         1. Mobile Navigation Drawer Toggle
+         ---------------------------------------------------------------------- */
+      const navToggle = document.getElementById("navToggle");
+      const navMenu = document.getElementById("navMenu");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      // Close mobile menu when a link is clicked
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. Sticky Navbar Shadow & Active Section Scroll-Spy
+         ---------------------------------------------------------------------- */
+      const navbar = document.getElementById("navbar");
+      const sections = document.querySelectorAll("main section[id]");
+
+      function updateActiveNav() {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 20) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop - 130;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute("id");
+
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            navLinks.forEach((link) => {
+              link.classList.remove("active");
+              if (link.getAttribute("href") === `#${sectionId}`) {
+                link.classList.add("active");
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener("scroll", updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      /* ----------------------------------------------------------------------
+         3. Product Usage Guidance Modal
+         ---------------------------------------------------------------------- */
+      const guidanceModal = document.getElementById("guidanceModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalGuidance = document.getElementById("modalGuidance");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalDoneBtn = document.getElementById("modalDoneBtn");
+      const guidanceBtns = document.querySelectorAll(".open-guidance-btn");
+
+      function openModal(btn) {
+        modalTitle.textContent = btn.dataset.product;
+        modalDesc.textContent = btn.dataset.desc;
+        modalGuidance.textContent = btn.dataset.guidance;
+        guidanceModal.classList.add("open");
+      }
+
+      function closeModal() {
+        guidanceModal.classList.remove("open");
+      }
+
+      guidanceBtns.forEach((btn) => {
+        btn.addEventListener("click", () => openModal(btn));
+      });
+
+      closeModalBtn.addEventListener("click", closeModal);
+      modalDoneBtn.addEventListener("click", closeModal);
+
+      guidanceModal.addEventListener("click", (e) => {
+        if (e.target === guidanceModal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && guidanceModal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. Gallery Category Filtering
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const galleryItems = document.querySelectorAll(".gallery-item");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const selectedCategory = btn.dataset.filter;
+
+          galleryItems.forEach((item) => {
+            if (selectedCategory === "all" || item.dataset.category === selectedCategory) {
+              item.classList.remove("hidden");
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. Contact Enquiry Form Validation & Demonstration Feedback
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById("contactForm");
+      const senderName = document.getElementById("senderName");
+      const senderEmail = document.getElementById("senderEmail");
+      const senderMessage = document.getElementById("senderMessage");
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const messageError = document.getElementById("messageError");
+      const formFeedback = document.getElementById("formFeedback");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+        const nameVal = senderName.value.trim();
+        const emailVal = senderEmail.value.trim();
+        const msgVal = senderMessage.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Validate Name
+        if (nameVal.length < 2) {
+          nameError.style.display = "block";
+          isValid = false;
+        } else {
+          nameError.style.display = "none";
+        }
+
+        // Validate Email
+        if (!emailPattern.test(emailVal)) {
+          emailError.style.display = "block";
+          isValid = false;
+        } else {
+          emailError.style.display = "none";
+        }
+
+        // Validate Message
+        if (msgVal.length < 10) {
+          messageError.style.display = "block";
+          isValid = false;
+        } else {
+          messageError.style.display = "none";
+        }
+
+        if (isValid) {
+          formFeedback.innerHTML = `
+            <strong>Demonstration Submission Received!</strong><br/>
+            Thank you, <strong>${escapeHTML(nameVal)}</strong>. Your enquiry has been recorded locally in this browser demonstration (no external email was sent).
+          `;
+          formFeedback.style.display = "block";
+          contactForm.reset();
+        } else {
+          formFeedback.style.display = "none";
+        }
+      });
+
+      function escapeHTML(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Back to Top Smooth Scroll
+         ---------------------------------------------------------------------- */
+      const backToTopBtn = document.getElementById("backToTopBtn");
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  </script>
+</body>
+</html>
